@@ -110,8 +110,8 @@
             </div>
             <div class="form-foot"><button class="btn btn-primary" type="submit">Login</button><button class="btn btn-outline" id="resetPassword" type="button">Forgot Password?</button></div>
           </form>
-          <div id="authStatus" class="form-status" role="status" aria-live="polite">Connect your Firebase web configuration in the code before using account features.</div>
-          <div class="phone-box"><h3>Mobile OTP Verification</h3><p>Phone OTP requires Firebase Phone Authentication, an authorized domain and reCAPTCHA. SMS may incur charges.</p><div id="recaptcha-container"></div><div class="form-foot"><button class="btn btn-outline" id="sendOtp" type="button">Send Mobile OTP</button></div><div class="form-grid" style="margin-top:14px"><div class="field"><label for="otpCode">OTP Code</label><input id="otpCode" inputmode="numeric" placeholder="Enter received OTP"></div><div class="field" style="align-self:end"><button class="btn btn-primary" id="verifyOtp" type="button">Verify OTP</button></div></div></div>
+          <div id="authStatus" class="form-status" role="status" aria-live="polite">NKB Esports player registration and login.</div>
+
         </div>
       </div>
     </section>
@@ -142,7 +142,7 @@
   </script>
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, RecaptchaVerifier, signInWithPhoneNumber } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
     import { getFirestore, doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
     // NKB Esports Firebase Web App configuration
@@ -156,22 +156,44 @@
       measurementId: 'G-0JC66DXTQY'
     };
     const configured = true;
-    let auth, db, confirmationResult, recaptcha;
+    let auth, db;
     if (configured) { const app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app); }
     const status=document.getElementById('authStatus');
     const say=(message)=>status.textContent=message;
     document.getElementById('registerForm').addEventListener('submit',async e=>{
       e.preventDefault(); if(!configured){say('Firebase config is not added yet. Paste your Firebase Web App config in this file first.');return;}
       const email=document.getElementById('regEmail').value.trim(); const password=document.getElementById('regPassword').value;
-      try { const credential=await createUserWithEmailAndPassword(auth,email,password); await sendEmailVerification(credential.user); await setDoc(doc(db,'players',credential.user.uid),{fullName:document.getElementById('fullName').value.trim(),gamerUsername:document.getElementById('gamerUsername').value.trim().toLowerCase(),freeFireUid:document.getElementById('freeFireUid').value.trim(),gender:document.getElementById('gender').value,email,phone:document.getElementById('regPhone').value.trim(),role:document.getElementById('role').value,emailVerified:false,createdAt:serverTimestamp()}); say('Account created. Please open your Gmail and click the Firebase verification link before logging in.'); }
-      catch(err){say(err.code==='auth/email-already-in-use'?'This email already has an account. Please use Player Login.':err.message);}
+      const fullName=document.getElementById('fullName').value.trim();
+      const gamerUsername=document.getElementById('gamerUsername').value.trim().toLowerCase();
+      const freeFireUid=document.getElementById('freeFireUid').value.trim();
+      const phone=document.getElementById('regPhone').value.trim();
+      const gender=document.getElementById('gender').value;
+      const role=document.getElementById('role').value;
+      try {
+        say('Creating your account…');
+        const credential=await createUserWithEmailAndPassword(auth,email,password);
+        await setDoc(doc(db,'players',credential.user.uid),{
+          fullName,gamerUsername,freeFireUid,gender,email,phone,role,
+          emailVerified:false,createdAt:serverTimestamp()
+        });
+        await sendEmailVerification(credential.user);
+        await signOut(auth);
+        document.getElementById('registerForm').reset();
+        say('Account created successfully. Gmail kholkar verification link par click karein, phir Player Login karein.');
+      } catch(err) {
+        const messages={
+          'auth/email-already-in-use':'Is email par account pehle se hai. Player Login karein.',
+          'auth/weak-password':'Password kam se kam 6 characters ka hona chahiye.',
+          'auth/invalid-email':'Email address sahi nahi hai.',
+          'permission-denied':'Firestore permission denied. Firebase Rules ko diye gaye secure rules se update karein.'
+        };
+        say(messages[err.code] || ('Error: '+err.message));
+      }
     });
-    document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!configured){say('Firebase config is not added yet.');return;}try{const c=await signInWithEmailAndPassword(auth,document.getElementById('loginEmail').value.trim(),document.getElementById('loginPassword').value);if(!c.user.emailVerified){await auth.signOut();say('Please verify your Gmail first. Check your inbox or spam folder.');return;}say('Login successful. Welcome to NKB Esports!');}catch(err){say(err.message);}});
+    document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!configured){say('Firebase config is not added yet.');return;}try{const c=await signInWithEmailAndPassword(auth,document.getElementById('loginEmail').value.trim(),document.getElementById('loginPassword').value);if(!c.user.emailVerified){await signOut(auth);say('Please verify your Gmail first. Check your inbox or spam folder.');return;}say('Login successful. Welcome to NKB Esports!');}catch(err){say(err.message);}});
     document.getElementById('resetPassword').addEventListener('click',async()=>{if(!configured){say('Firebase config is not added yet.');return;}const email=document.getElementById('loginEmail').value.trim();if(!email){say('Enter your registered email first.');return;}try{await sendPasswordResetEmail(auth,email);say('Password reset link sent to your email.');}catch(err){say(err.message);}});
-    document.getElementById('sendOtp').addEventListener('click',async()=>{if(!configured){say('Firebase config is not added yet.');return;}try{if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,'recaptcha-container',{});const phone=document.getElementById('regPhone').value.trim();confirmationResult=await signInWithPhoneNumber(auth,phone,recaptcha);say('OTP sent. SMS charges may apply.');}catch(err){say(err.message);}});
-    document.getElementById('verifyOtp').addEventListener('click',async()=>{if(!confirmationResult){say('Please request an OTP first.');return;}try{await confirmationResult.confirm(document.getElementById('otpCode').value.trim());say('Mobile number verified successfully.');}catch(err){say('OTP verification failed: '+err.message);}});
     const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');menuBtn.addEventListener('click',()=>{const opened=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(opened));menuBtn.textContent=opened?'✕':'☰';});navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));document.getElementById('year').textContent=new Date().getFullYear();
-    if(!configured)say('Setup required: add your Firebase Web App config to enable registration, login, Gmail verification and phone OTP.');
+    if(!configured)say('Setup required: add your Firebase Web App config to enable registration, login and Gmail verification.');
   </script>
 </body>
 </html>
