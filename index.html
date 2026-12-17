@@ -1,188 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-  <meta name="description" content="NKB Esports — Nova Kings Bihar. Representing Bihar. Competing Nationwide.">
-  <title>NKB Esports | Nova Kings Bihar</title>
-  <style>
-    :root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--red:#ef233c;--red2:#b5162a;--white:#f7f7f7;--muted:#a7a7a7;--line:#303030;--gold:#d6ad55}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.6}
-    a{color:inherit;text-decoration:none}
-    button,input,select{font:inherit}
-    .wrap{width:min(1120px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:20;background:rgba(8,8,8,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-    .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1px}
-    .brand-mark{width:42px;height:42px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900;background:#17110a}
-    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
-    nav{display:flex;align-items:center;gap:22px}
-    nav a{font-size:13px;color:#ddd}
-    nav a:hover{color:var(--red)}
-    .menu{display:none;background:none;color:white;border:1px solid var(--line);padding:7px 11px;border-radius:8px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;padding:12px 19px;background:var(--red);color:white;font-weight:800;cursor:pointer;transition:.2s}
-    .btn:hover{background:var(--red2);transform:translateY(-1px)}
-    .btn-outline{background:transparent;border:1px solid var(--red);color:white}
-    .btn-outline:hover{background:var(--red)}
-    .hero{position:relative;overflow:hidden;padding:94px 0 88px;background:radial-gradient(ellipse at 82% 25%,rgba(239,35,60,.2),transparent 34%),linear-gradient(135deg,#101010,#080808 70%)}
-    .hero:after{content:"NKB";position:absolute;right:3%;bottom:-65px;font-size:clamp(130px,25vw,300px);font-weight:1000;color:rgba(255,255,255,.025);pointer-events:none}
-    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px;position:relative;z-index:1}
-    .eyebrow{color:var(--red);font-weight:900;letter-spacing:3px;font-size:12px;text-transform:uppercase}
-    h1{font-size:clamp(42px,7vw,78px);line-height:1.02;margin:14px 0}
-    h1 span{color:var(--red)}
-    .lead{color:#c6c6c6;max-width:590px;font-size:17px;margin:18px 0 27px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap}
-    .crest{width:min(300px,75vw);aspect-ratio:1;margin:auto;border-radius:50%;border:1px solid rgba(214,173,85,.65);background:radial-gradient(circle,#2a1717 0,#111 58%,#080808 70%);display:grid;place-items:center;box-shadow:0 0 70px rgba(239,35,60,.16),inset 0 0 35px rgba(214,173,85,.08)}
-    .crest-inner{border:3px solid var(--gold);width:76%;height:76%;clip-path:polygon(50% 0,94% 16%,88% 70%,50% 100%,12% 70%,6% 16%);display:grid;place-items:center;background:linear-gradient(145deg,#211010,#090909);text-align:center}
-    .crest-inner strong{font-size:64px;line-height:1;color:var(--gold);text-shadow:0 4px 18px #000}
-    .crest-inner span{display:block;font-size:12px;letter-spacing:3px;color:white;font-weight:900}
-    .section{padding:76px 0}
-    .section-head{text-align:center;margin-bottom:34px}
-    .section-head h2{font-size:clamp(27px,4vw,40px);margin:7px 0}
-    .section-head p{color:var(--muted)}
-    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:23px}
-    .card .symbol{font-size:26px;margin-bottom:12px}
-    .card h3{margin-bottom:7px}
-    .card p{color:var(--muted);font-size:14px}
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-    .about-panel{border-left:3px solid var(--red);padding:8px 0 8px 22px}
-    .about-panel p{color:#c2c2c2;margin-top:12px}
-    .role-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-    .tag{border:1px solid #59303a;background:#1b1013;color:#ffdfe3;border-radius:99px;padding:6px 12px;font-size:12px}
-    .notice{border:1px solid #5a3f17;background:#1b160c;color:#f1d99d;padding:15px;border-radius:10px;font-size:13px}
-    .form-area{max-width:620px;margin:auto}
-    form{display:grid;gap:13px}
-    label{font-size:13px;color:#ddd}
-    input,select{width:100%;margin-top:6px;padding:13px 14px;border-radius:8px;border:1px solid #3b3b3b;background:#0c0c0c;color:white;outline:none}
-    input:focus,select:focus{border-color:var(--red)}
-    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-    .form-note{font-size:12px;color:var(--muted)}
-    .status{min-height:22px;color:#ffb7c0;font-size:13px}
-    .footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
-    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    @media(max-width:760px){
-      .menu{display:block}nav{display:none;position:absolute;top:72px;left:0;right:0;background:#101010;padding:18px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}
-      .hero{padding:68px 0}.hero-grid,.about-grid{grid-template-columns:1fr}.crest{width:210px;grid-row:1}
-      .grid3{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.section{padding:58px 0}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="NKB Esports — Nova Kings Bihar. Representing Bihar. Competing Nationwide.">
+<title>NKB Esports | Nova Kings Bihar</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--red:#ef233c;--red2:#b5162a;--white:#f7f7f7;--muted:#a7a7a7;--line:#303030;--gold:#d6ad55}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(8,8,8,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1px}
+.brand-mark{width:42px;height:42px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900;background:#17110a}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+nav{display:flex;align-items:center;gap:22px}
+nav a{font-size:13px;color:#ddd}
+nav a:hover{color:var(--red)}
+.menu{display:none;background:none;color:white;border:1px solid var(--line);padding:7px 11px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;padding:12px 19px;background:var(--red);color:white;font-weight:800;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--red2);transform:translateY(-1px)}
+.btn-outline{background:transparent;border:1px solid var(--red);color:white}
+.btn-outline:hover{background:var(--red)}
+.hero{position:relative;overflow:hidden;padding:94px 0 88px;background:radial-gradient(ellipse at 82% 25%,rgba(239,35,60,.2),transparent 34%),linear-gradient(135deg,#101010,#080808 70%)}
+.hero:after{content:"NKB";position:absolute;right:3%;bottom:-65px;font-size:clamp(130px,25vw,300px);font-weight:1000;color:rgba(255,255,255,.025);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px;position:relative;z-index:1}
+.eyebrow{color:var(--red);font-weight:900;letter-spacing:3px;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,78px);line-height:1.02;margin:14px 0}
+h1 span{color:var(--red)}
+.lead{color:#c6c6c6;max-width:590px;font-size:17px;margin:18px 0 27px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.crest{width:min(300px,75vw);aspect-ratio:1;margin:auto;border-radius:50%;border:1px solid rgba(214,173,85,.65);background:radial-gradient(circle,#2a1717 0,#111 58%,#080808 70%);display:grid;place-items:center;box-shadow:0 0 70px rgba(239,35,60,.16),inset 0 0 35px rgba(214,173,85,.08)}
+.crest-inner{border:3px solid var(--gold);width:76%;height:76%;clip-path:polygon(50% 0,94% 16%,88% 70%,50% 100%,12% 70%,6% 16%);display:grid;place-items:center;background:linear-gradient(145deg,#211010,#090909);text-align:center}
+.crest-inner strong{font-size:64px;line-height:1;color:var(--gold);text-shadow:0 4px 18px #000}
+.crest-inner span{display:block;font-size:12px;letter-spacing:3px;color:white;font-weight:900}
+.section{padding:76px 0}
+.section-head{text-align:center;margin-bottom:34px}
+.section-head h2{font-size:clamp(27px,4vw,40px);margin:7px 0}
+.section-head p{color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:23px}
+.card .symbol{font-size:26px;margin-bottom:12px}
+.card h3{margin-bottom:7px}
+.card p{color:var(--muted);font-size:14px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.about-panel{border-left:3px solid var(--red);padding:8px 0 8px 22px}
+.about-panel p{color:#c2c2c2;margin-top:12px}
+.role-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.tag{border:1px solid #59303a;background:#1b1013;color:#ffdfe3;border-radius:99px;padding:6px 12px;font-size:12px}
+.form-area{max-width:620px;margin:auto}
+form{display:grid;gap:13px}
+label{font-size:13px;color:#ddd}
+input,select{width:100%;margin-top:6px;padding:13px 14px;border-radius:8px;border:1px solid #3b3b3b;background:#0c0c0c;color:white;outline:none}
+input:focus,select:focus{border-color:var(--red)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.status{min-height:22px;color:#ffb7c0;font-size:13px}
+.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){
+.menu{display:block}nav{display:none;position:absolute;top:72px;left:0;right:0;background:#101010;padding:18px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}
+.hero{padding:68px 0}.hero-grid,.about-grid{grid-template-columns:1fr}.crest{width:210px;grid-row:1}
+.grid3{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.section{padding:58px 0}
+}
+</style>
 </head>
 <body>
 <header>
-  <div class="wrap nav">
-    <a class="brand" href="#home"><span class="brand-mark">NKB</span><span>NKB ESPORTS<small>NOVA KINGS BIHAR</small></span></a>
-    <button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
-    <nav id="navLinks">
-      <a href="#home">Home</a><a href="#about">About</a><a href="#features">Community</a><a href="#roles">Player Roles</a><a href="#register">Register</a>
-    </nav>
-    <a class="btn btn-outline" href="#register">Join NKB</a>
-  </div>
+<div class="wrap nav">
+<a class="brand" href="#home"><span class="brand-mark">NKB</span><span>NKB ESPORTS<small>NOVA KINGS BIHAR</small></span></a>
+<button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
+<nav id="navLinks">
+<a href="#home">Home</a><a href="#about">About</a><a href="#features">Community</a><a href="#roles">Player Roles</a><a href="#register">Register</a>
+</nav>
+<a class="btn btn-outline" href="#register">Join NKB</a>
+</div>
 </header>
 
 <main>
-  <section class="hero" id="home">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">Bihar's Gaming Community</div>
-        <h1>PLAY TOGETHER.<br><span>RISE TOGETHER.</span></h1>
-        <p class="lead">Welcome to Nova Kings Bihar — a growing gaming community built to connect players, form teams, practice together and compete in esports tournaments.</p>
-        <div class="actions"><a class="btn" href="#register">Join the Community</a><a class="btn btn-outline" href="#features">Explore NKB</a></div>
-      </div>
-      <div class="crest" aria-label="NKB shield emblem"><div class="crest-inner"><div><strong>NKB</strong><span>ESPORTS</span></div></div></div>
-    </div>
-  </section>
+<section class="hero" id="home">
+<div class="wrap hero-grid">
+<div>
+<div class="eyebrow">Bihar's Gaming Community</div>
+<h1>PLAY TOGETHER.<br><span>RISE TOGETHER.</span></h1>
+<p class="lead">Welcome to Nova Kings Bihar — a growing gaming community built to connect players, form teams, practice together and compete in esports tournaments.</p>
+<div class="actions"><a class="btn" href="#register">Join the Community</a><a class="btn btn-outline" href="#features">Explore NKB</a></div>
+</div>
+<div class="crest" aria-label="NKB shield emblem"><div class="crest-inner"><div><strong>NKB</strong><span>ESPORTS</span></div></div></div>
+</div>
+</section>
 
-  <section class="section" id="about">
-    <div class="wrap about-grid">
-      <div><div class="eyebrow">Who We Are</div><h2 style="font-size:34px;margin:8px 0">Nova Kings Bihar</h2><p style="color:#c2c2c2">Our goal is to build a welcoming platform for gamers from Bihar and beyond. Players can connect, discover teammates, develop competitive skills and take part in community tournaments as the platform grows.</p></div>
-      <div class="about-panel"><div class="eyebrow">Our Motto</div><h2>Representing Bihar.<br><span style="color:var(--red)">Competing Nationwide.</span></h2><p>From casual matches to competitive ambitions, every player gets a place to begin their journey.</p></div>
-    </div>
-  </section>
+<section class="section" id="about">
+<div class="wrap about-grid">
+<div><div class="eyebrow">Who We Are</div><h2 style="font-size:34px;margin:8px 0">Nova Kings Bihar</h2><p style="color:#c2c2c2">Our goal is to build a welcoming platform for gamers from Bihar and beyond. Players can connect, discover teammates, develop competitive skills and take part in community tournaments as the platform grows.</p></div>
+<div class="about-panel"><div class="eyebrow">Our Motto</div><h2>Representing Bihar.<br><span style="color:var(--red)">Competing Nationwide.</span></h2><p>From casual matches to competitive ambitions, every player gets a place to begin their journey.</p></div>
+</div>
+</section>
 
-  <section class="section" id="features" style="background:#0e0e0e">
-    <div class="wrap">
-      <div class="section-head"><div class="eyebrow">Built for Players</div><h2>One Community. More Possibilities.</h2><p>Planned platform features, introduced step by step.</p></div>
-      <div class="grid3">
-        <article class="card"><div class="symbol">🎮</div><h3>Player Profiles</h3><p>Create a player identity with your unique username, game name and preferred role.</p></article>
-        <article class="card"><div class="symbol">🛡️</div><h3>Teams & Trials</h3><p>Find teammates, build squads and take part in team trials as these features launch.</p></article>
-        <article class="card"><div class="symbol">🏆</div><h3>Community Tournaments</h3><p>Future free Solo, Duo and Squad tournaments, with updates shared through NKB.</p></article>
-      </div>
-    </div>
-  </section>
+<section class="section" id="features" style="background:#0e0e0e">
+<div class="wrap">
+<div class="section-head"><div class="eyebrow">Built for Players</div><h2>One Community. More Possibilities.</h2><p>Planned platform features, introduced step by step.</p></div>
+<div class="grid3">
+<article class="card"><div class="symbol">🎮</div><h3>Player Profiles</h3><p>Create a player identity with your unique username, game name and preferred role.</p></article>
+<article class="card"><div class="symbol">🛡️</div><h3>Teams &amp; Trials</h3><p>Find teammates, build squads and take part in team trials as these features launch.</p></article>
+<article class="card"><div class="symbol">🏆</div><h3>Community Tournaments</h3><p>Future free Solo, Duo and Squad tournaments, with updates shared through NKB.</p></article>
+</div>
+</div>
+</section>
 
-  <section class="section" id="roles">
-    <div class="wrap about-grid">
-      <div><div class="eyebrow">Find Your Playstyle</div><h2 style="font-size:32px;margin:8px 0">Choose Your Player Role</h2><p style="color:#c2c2c2">Every team needs different strengths. Choose the role that best describes your gameplay.</p><div class="role-list"><span class="tag">Rusher</span><span class="tag">Sniper</span><span class="tag">Support</span><span class="tag">IGL</span><span class="tag">Flexible</span></div></div>
-      <div class="card"><h3>Our Development Promise</h3><p>We are building NKB carefully, prioritising account security, fair community access and reliable features before opening competitive systems.</p></div>
-    </div>
-  </section>
+<section class="section" id="roles">
+<div class="wrap about-grid">
+<div><div class="eyebrow">Find Your Playstyle</div><h2 style="font-size:32px;margin:8px 0">Choose Your Player Role</h2><p style="color:#c2c2c2">Every team needs different strengths. Choose the role that best describes your gameplay.</p><div class="role-list"><span class="tag">Rusher</span><span class="tag">Sniper</span><span class="tag">Support</span><span class="tag">IGL</span><span class="tag">Flexible</span></div></div>
+<div class="card"><h3>Our Development Promise</h3><p>We are building NKB carefully, prioritising account security, fair community access and reliable features before opening competitive systems.</p></div>
+</div>
+</section>
 
-  <section class="section" id="register" style="background:#0e0e0e">
-    <div class="wrap">
-      <div class="section-head"><div class="eyebrow">Be Part of NKB</div><h2>Player Registration</h2><p>Registration interface preview — account creation will be enabled after Firebase integration.</p></div>
-      <div class="form-area">
-        <div class="notice" style="margin-bottom:18px">Preview only: this form does not create an account or send your information anywhere yet. Do not enter real passwords or sensitive details.</div>
-        <form id="previewForm">
-          <div class="form-row">
-            <label>Full Name<input type="text" placeholder="Enter your name" disabled></label>
-            <label>Username<input type="text" placeholder="Choose a username" disabled></label>
-          </div>
-          <div class="form-row">
-            <label>Email Address<input type="email" placeholder="you@example.com" disabled></label>
-            <label>Game Name / In-game ID<input type="text" placeholder="Your game name" disabled></label>
-          </div>
-          <div class="form-row">
-            <label>Preferred Role<select disabled><option>Select a role</option><option>Rusher</option><option>Sniper</option><option>Support</option><option>IGL</option><option>Flexible</option></select></label>
-            <label>Game<select disabled><option>Select a game</option><option>Game to be announced</option></select></label>
-          </div>
-          <button class="btn" type="button" disabled style="opacity:.55;cursor:not-allowed">Registration Coming Soon</button>
-          <p class="form-note">Account registration, email verification and phone OTP will be connected in a later development step.</p>
-          <div class="status" id="formStatus" aria-live="polite"></div>
-        </form>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="footer">
-  <div class="wrap footer-inner"><span><strong style="color:white">NKB ESPORTS</strong> · Nova Kings Bihar</span><span>© 2026 NKB Esports. Built for the community.</span></div>
-</footer>
-<script type="module">
-  // Firebase Web SDK: modular CDN setup
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-  import { getAuth } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-  import { getFirestore } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyAb7cjPFZAZaglEBGLYHH5GTmZ2nC-CLng",
-    authDomain: "nkb-esports.firebaseapp.com",
-    projectId: "nkb-esports",
-    storageBucket: "nkb-esports.firebasestorage.app",
-    messagingSenderId: "495552247755",
-    appId: "1:495552247755:web:ffc323dd3ef09924cfa84e",
-    measurementId: "G-0JC66DXTQY"
-  };
-
-  // Initialize Firebase services. This does not create users or write database data.
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  // Keep these available for the next development steps.
-  window.nkbFirebase = { app, auth, db };
-  console.info("NKB Esports: Firebase initialized.");
-
-  // Mobile navigation
-  const menuBtn = document.getElementById('menuBtn');
-  const navLinks = document.getElementById('navLinks');
-  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(link =>
-    link.addEventListener('click', () => navLinks.classList.remove('open'))
-  );
-</script>
-</body>
-</html>
+<section class="section" id="register" style="background:#0e0e0e">
+<div class="wrap">
+<div class="section-head"><div class="eyebrow">Be Part of NKB</div><h2>Player Account</h2><p>Register karo ya login karo.</p></div>
+<div class="form-area">
+<div class="actions" style="margin-bottom:16px">
+<button class="btn" id="showRegister" type="button">Register</button>
+<button class="btn btn-outline" id="showLogin" type
