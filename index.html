@@ -151,11 +151,38 @@
 <footer class="footer">
   <div class="wrap footer-inner"><span><strong style="color:white">NKB ESPORTS</strong> · Nova Kings Bihar</span><span>© 2026 NKB Esports. Built for the community.</span></div>
 </footer>
-<script>
+<script type="module">
+  // Firebase Web SDK: modular CDN setup
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAb7cjPFZAZaglEBGLYHH5GTmZ2nC-CLng",
+    authDomain: "nkb-esports.firebaseapp.com",
+    projectId: "nkb-esports",
+    storageBucket: "nkb-esports.firebasestorage.app",
+    messagingSenderId: "495552247755",
+    appId: "1:495552247755:web:ffc323dd3ef09924cfa84e",
+    measurementId: "G-0JC66DXTQY"
+  };
+
+  // Initialize Firebase services. This does not create users or write database data.
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // Keep these available for the next development steps.
+  window.nkbFirebase = { app, auth, db };
+  console.info("NKB Esports: Firebase initialized.");
+
+  // Mobile navigation
   const menuBtn = document.getElementById('menuBtn');
   const navLinks = document.getElementById('navLinks');
   menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+  navLinks.querySelectorAll('a').forEach(link =>
+    link.addEventListener('click', () => navLinks.classList.remove('open'))
+  );
 </script>
 </body>
 </html>
