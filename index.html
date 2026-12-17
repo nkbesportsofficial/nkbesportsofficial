@@ -1,274 +1,116 @@
-🔥 NKB ESPORTS – COMPLETE DEVELOPMENT PROGRESS REPORT
-
-NOVA KINGS BIHAR
-
-Representing Bihar. Competing Nationwide.
-
-Updated: 17 December 2026
-Project Status: In Progress
-Starting Budget: ₹0
-
----
-
-1. PROJECT GOAL
-
-Bihar ke gamers ke liye ek professional esports platform banana.
-
-Main features:
-
-- Player Registration and Login
-- Public Player Profiles
-- Unique Username System
-- Team Creation and Joining
-- Player Trials
-- Free Solo, Duo and Squad Tournaments
-- Owner and Co-admin Dashboard
-- Future Android Application
-
-2. TECHNICAL SETUP
-
-Details| Setup
-Project Name| NKB Esports
-Full Name| Nova Kings Bihar
-Theme| Black + Red + White
-Starting Budget| ₹0
-Development Device| Mobile
-Code Editor| Acode
-Hosting| GitHub Pages
-Backend| Firebase
-Database| Cloud Firestore
-Authentication| Firebase Authentication
-
-3. GITHUB WEBSITE
-
-GitHub Username: nkbesportsofficial
-Repository: nkbesportsofficial
-Branch: main
-Main File: index.html
-
-Live Website:
-https://nkbesportsofficial.github.io/nkbesportsofficial/
-
-Completed:
-
-- GitHub account and repository created.
-- Main branch configured.
-- index.html uploaded.
-- Website code updated.
-- GitHub Pages enabled.
-- Main branch and root folder selected.
-- HTTPS enabled.
-
-4. WEBSITE DEVELOPMENT
-
-Existing website includes:
-
-- Home Section
-- About NKB Section
-- Community Features
-- Player Roles
-- Registration Preview
-- Mobile Navigation
-- Black + Red + White Design
-- Responsive Layout
-
-Player Roles:
-
-- Rusher
-- Sniper
-- Support
-- IGL
-- Flexible
-
-Registration form currently remains a preview, not a working account system.
-
-5. FIREBASE PROJECT
-
-Firebase Project Name: NKB-Esports
-Project ID: nkb-esports
-Project Number: 495552247755
-
-Completed:
-
-- Firebase project created.
-- Firebase Web App registered.
-- Web App nickname: NKB Esports Website.
-- Email/Password Authentication enabled.
-- Cloud Firestore database created.
-- Default database (default) visible.
-- Production Mode selected.
-- Scheduled backups skipped.
-
-Firebase Web Configuration received:
-
-- apiKey
-- authDomain
-- projectId
-- storageBucket
-- messagingSenderId
-- appId
-- measurementId
-
-Configuration project ID: nkb-esports.
-
-Note: Public web configuration has been added to the website code. Private service-account credentials have not been shared.
-
-6. FIREBASE SDK CONNECTION
-
-Firebase configuration was added to the updated website file.
-
-Services included:
-
-- Firebase App SDK
-- Firebase Authentication SDK
-- Cloud Firestore SDK
-
-SDK version used: Firebase JS SDK 11.10.0 (CDN).
-
-Firebase initialization:
-
-- initializeApp()
-- getAuth()
-- getFirestore()
-
-Firebase instances are made available through window.nkbFirebase for future development.
-
-Updated file:
-nkb-esports-index-firebase.html
-
-The updated file was provided and subsequently uploaded by the user.
-
-Important: Code integration has been prepared, but successful live runtime connection has not yet been verified.
-
-7. FIRESTORE SECURITY
-
-Current Rules:
-
-allow read, write: if false;
-
-Meaning:
-
-- Public database access blocked.
-- Website database writes blocked.
-- Website database reads blocked.
-
-Security Rules still need to be configured before registration and database operations.
-
-No insecure public read/write permissions should be enabled.
-
-8. ADMIN SYSTEM
-
-Role| Permission
-Owner – Ujjwal Kant| Full Control
-Co-admin – Friend| Limited Control
-
-Owner:
-
-- Website management
-- Player management
-- Team management
-- Tournament management
-- Admin management
-- Database management
-
-Co-admin:
-
-- Limited dashboard access
-- Restricted permissions
-- Private player registration information inaccessible by default
-
-9. DEVELOPMENT CHECKLIST
-
-Phase 1 – Firebase Connection
-
-- [x] Firebase project created.
-- [x] Firebase Web App registered.
-- [x] Firebase configuration received.
-- [x] Updated website code prepared.
-- [x] Updated file uploaded by user.
-- [ ] Live Firebase SDK initialization verified.
-- [ ] Firestore Security Rules configured.
-- [ ] Authentication connection tested.
-
-Phase 2 – Player System
-
-- [ ] Player Registration
-- [ ] Username + Password Login
-- [ ] Email Verification
-- [ ] Phone OTP Verification
-- [ ] Unique Username System
-- [ ] 30-day Username Change Rule
-- [ ] Player Public Profile
-- [ ] Player Roles
-
-Phase 3 – Admin Panel
-
-- [ ] Owner Dashboard – Ujjwal Kant
-- [ ] Co-admin Dashboard
-- [ ] Admin Permissions
-- [ ] Player Management
-
-Phase 4 – Esports System
-
-- [ ] Team Creation and Joining
-- [ ] Player Trials
-- [ ] Free Solo Tournament
-- [ ] Free Duo Tournament
-- [ ] Free Squad Tournament
-
-Phase 5 – Launch
-
-- [ ] Website Testing
-- [ ] PWA Setup
-- [ ] Android App Setup
-
-10. BUDGET RULES
-
-- Starting budget ₹0.
-- No paid tournaments.
-- No entry fees.
-- No cash prizes.
-- Firebase Blaze billing should not be activated unnecessarily.
-- Check SMS charges before enabling Phone OTP.
-- Prefer free services wherever practical.
-
-11. CURRENT DEVELOPMENT POSITION
-
-Current Phase: Phase 1 – Firebase Connection
-
-Last completed action:
-Firebase SDK initialization code was added to the updated index.html and uploaded by the user.
-
-Current screen:
-Firebase Console – NKB-Esports project.
-
-Next immediate task:
-
-1. Open Firebase Console navigation menu.
-2. Find Build.
-3. Open Firestore Database.
-4. Select Rules.
-5. Review current security rules.
-6. Configure secure rules.
-7. Test Firebase connection.
-
-Do not enable public database access.
-
----
-
-12. FINAL PROJECT TARGET
-
-Build a professional esports platform for Bihar gamers.
-
-NKB Esports will gradually introduce:
-
-- Secure player accounts.
-- Competitive player profiles.
-- Teams and trials.
-- Free tournaments.
-- Admin management.
-- Android application.
-
-NKB ESPORTS – NOVA KINGS BIHAR
-
-REPRESENTING BIHAR. COMPETING NATIONWIDE. 🔥
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090b" />
+  <meta name="description" content="Nova Kings Bihar — a gaming community built to connect players, form teams, practice together and compete in esports tournaments." />
+  <title>NKB Esports | Nova Kings Bihar</title>
+  <style>
+    :root{--bg:#08090b;--panel:#111316;--panel2:#17191d;--gold:#d9b45f;--gold2:#f0cc78;--red:#ef2445;--red2:#ff3b59;--white:#f7f7f8;--muted:#a7a8ad;--line:rgba(255,255,255,.12);--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:94px}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .site-header{position:sticky;top:0;z-index:20;background:rgba(8,9,11,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:14px;min-width:0}.brand-mark{width:64px;height:64px;border:2px solid var(--gold);border-radius:17px;display:grid;place-items:center;color:var(--gold2);font-size:22px;font-weight:800;letter-spacing:1px;box-shadow:inset 0 0 20px rgba(217,180,95,.08)}.brand-name{font-size:21px;font-weight:800;letter-spacing:1.2px;line-height:1.2}.brand-sub{font-size:12px;color:#b8b8bd;letter-spacing:4px;margin-top:5px}.nav-links{display:flex;align-items:center;gap:28px;color:#d0d0d3;font-size:14px}.nav-links a:hover{color:var(--gold2)}.nav-actions{display:flex;align-items:center;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 23px;border-radius:12px;border:1px solid transparent;font-weight:700;transition:.2s;cursor:pointer}.btn-primary{background:var(--red);color:#fff;box-shadow:0 8px 26px rgba(239,36,69,.16)}.btn-primary:hover{background:var(--red2);transform:translateY(-2px)}.btn-outline{border-color:rgba(239,36,69,.8);color:#fff;background:transparent}.btn-outline:hover{background:rgba(239,36,69,.1)}.menu-btn{display:none;background:transparent;border:1px solid var(--line);color:#fff;border-radius:12px;width:52px;height:52px;font-size:25px}
+    .hero{position:relative;padding:84px 0 100px;overflow:hidden;background:radial-gradient(ellipse at 80% 35%,rgba(128,18,35,.24),transparent 43%),radial-gradient(ellipse at 20% 80%,rgba(217,180,95,.07),transparent 38%)}.hero-grid{display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:54px}.eyebrow{color:var(--red2);font-size:14px;font-weight:800;letter-spacing:5px;text-transform:uppercase}.hero h1{font-size:clamp(42px,6.3vw,76px);line-height:1.03;letter-spacing:-2.5px;margin:18px 0 24px;font-weight:900}.hero h1 span{display:block;color:var(--red)}.hero-copy{font-size:19px;color:#bfc0c5;max-width:640px;line-height:1.8}.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}.hero-note{margin-top:25px;color:#8f9096;font-size:13px;letter-spacing:.4px}.hero-art{display:grid;place-items:center;min-height:420px;position:relative}.hero-logo{width:min(370px,78vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(217,180,95,.7);background:radial-gradient(circle at 50% 35%,#17130f 0,#0c0c0d 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 18px rgba(217,180,95,.025),0 0 80px rgba(239,36,69,.12);position:relative}.hero-logo:before{content:"";position:absolute;inset:13%;border:1px solid rgba(217,180,95,.18);clip-path:polygon(50% 0,100% 22%,88% 82%,50% 100%,12% 82%,0 22%)}.hero-logo strong{font-size:clamp(72px,10vw,112px);line-height:1;color:var(--gold2);letter-spacing:-5px;text-shadow:0 6px 30px rgba(217,180,95,.12)}.hero-logo span{font-size:18px;font-weight:900;letter-spacing:7px;margin-left:8px}.hero-logo i{width:28px;height:4px;background:var(--gold);margin:18px 0;border-radius:9px}.hero-watermark{position:absolute;right:-30px;bottom:-70px;font-size:clamp(90px,17vw,190px);font-weight:900;color:rgba(255,255,255,.025);letter-spacing:-10px;pointer-events:none}
+    section{padding:88px 0}.section-head{text-align:center;max-width:720px;margin:0 auto 46px}.section-head h2{font-size:clamp(32px,4vw,48px);line-height:1.15;margin:12px 0}.section-head p{color:var(--muted);font-size:17px}.section-kicker{color:var(--red2);font-size:13px;font-weight:800;letter-spacing:4px;text-transform:uppercase}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.info-card,.feature-card,.role-card,.promise-card{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:22px;padding:28px}.info-card h3,.feature-card h3,.role-card h3{margin:0 0 10px;font-size:21px}.info-card p,.feature-card p,.role-card p,.promise-card p{color:var(--muted);margin:0}.promise-card{margin-top:20px;border-color:rgba(217,180,95,.28);background:linear-gradient(135deg,rgba(217,180,95,.08),rgba(255,255,255,.02))}.promise-card h3{margin:0 0 8px;color:var(--gold2);font-size:20px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature-card{min-height:190px}.feature-icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(239,36,69,.12);color:var(--red2);font-size:22px;margin-bottom:18px}.roles{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}.role-card{text-align:center;padding:24px 12px}.role-card strong{display:block;color:var(--gold2);font-size:17px}.role-card span{font-size:12px;color:var(--muted)}
+    .join-section{background:linear-gradient(180deg,rgba(255,255,255,.015),rgba(239,36,69,.035),rgba(255,255,255,.01))}.register-wrap{max-width:760px;margin:auto}.register-panel{background:#101215;border:1px solid rgba(217,180,95,.26);border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 24px 80px rgba(0,0,0,.25)}.notice{padding:17px 19px;border:1px solid rgba(217,180,95,.35);background:rgba(217,180,95,.07);border-radius:13px;color:#e4d1a5;margin:25px 0 28px;font-size:14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}.field label{font-size:14px;color:#e2e2e4}.field input,.field select{width:100%;background:#0b0d10;border:1px solid #383b41;border-radius:12px;color:#fff;padding:15px 16px;outline:none}.field input:focus,.field select:focus{border-color:var(--gold)}.field input::placeholder{color:#777b82}.form-foot{margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.form-foot small{color:#858990}.form-status{margin-top:14px;color:var(--gold2);font-size:13px;min-height:20px}.site-footer{border-top:1px solid var(--line);padding:34px 0;color:#96989e}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footer-brand{color:#eee;font-weight:800;letter-spacing:1px}.footer-tag{font-size:12px;letter-spacing:2px;color:var(--gold)}
+    @media(max-width:900px){.nav-links{gap:16px}.hero-grid{gap:25px}.hero-art{min-height:340px}.feature-grid{grid-template-columns:repeat(2,1fr)}.roles{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:700px){.container{width:calc(100% - 40px)}.nav{min-height:82px}.brand-mark{width:58px;height:58px;border-radius:15px;font-size:20px}.brand-name{font-size:18px}.brand-sub{font-size:10px;letter-spacing:3.3px}.nav-links{display:none;position:absolute;left:0;right:0;top:82px;background:#0d0f12;border-bottom:1px solid var(--line);padding:18px 22px 24px;flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a{padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.06)}.menu-btn{display:block}.nav-actions .btn{padding:12px 15px;font-size:14px}.hero{padding:55px 0 76px}.hero-grid{grid-template-columns:1fr;gap:28px}.hero-art{grid-row:1;min-height:270px}.hero-logo{width:255px}.hero-logo strong{font-size:82px}.hero-logo span{font-size:14px}.hero-copy{font-size:17px}.hero h1{font-size:clamp(42px,12vw,64px);letter-spacing:-1.8px}.hero-actions .btn{flex:1;padding:14px 12px}.hero-watermark{right:-10px;bottom:-45px}section{padding:68px 0}.about-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.feature-card{min-height:0}.roles{grid-template-columns:repeat(2,1fr)}.section-head{margin-bottom:32px}.section-head p{font-size:15px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.register-panel{border-radius:19px}.footer-inner{justify-content:center;text-align:center}}
+    @media(max-width:380px){.container{width:calc(100% - 30px)}.brand{gap:9px}.brand-mark{width:50px;height:50px}.brand-name{font-size:15px}.brand-sub{font-size:9px;letter-spacing:2.5px}.nav-actions{gap:7px}.nav-actions .btn{padding:10px 11px;font-size:12px}.menu-btn{width:46px;height:46px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="NKB Esports home">
+        <div class="brand-mark">NKB</div>
+        <div><div class="brand-name">NKB ESPORTS</div><div class="brand-sub">NOVA KINGS BIHAR</div></div>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About NKB</a><a href="#features">Community</a><a href="#roles">Player Roles</a><a href="#join">Registration</a>
+      </nav>
+      <div class="nav-actions"><button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button><a class="btn btn-outline" href="#join">Join NKB</a></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">Bihar's Gaming Community</div>
+          <h1>PLAY TOGETHER.<span>RISE TOGETHER.</span></h1>
+          <p class="hero-copy">Welcome to Nova Kings Bihar — a growing gaming community built to connect players, form teams, practice together and compete in esports tournaments.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#join">Join the Community <span>↗</span></a><a class="btn btn-outline" href="#about">Explore NKB</a></div>
+          <div class="hero-note">REPRESENTING BIHAR. COMPETING NATIONWIDE.</div>
+        </div>
+        <div class="hero-art" aria-label="NKB Esports logo">
+          <div class="hero-logo"><i></i><strong>NKB</strong><span>ESPORTS</span><i></i></div>
+        </div>
+      </div><div class="hero-watermark">NKB</div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">Who We Are</div><h2>More Than a Gaming Community</h2><p>NKB is being built to give Bihar's gamers a place to connect, improve and grow together — with fair play and a strong community spirit.</p></div>
+        <div class="about-grid">
+          <article class="info-card"><h3>Our Mission</h3><p>To create a professional esports platform where players can find teammates, showcase their skills, take part in trials and prepare for competitive gaming.</p></article>
+          <article class="info-card"><h3>Built for Players</h3><p>From new gamers to experienced competitors, NKB aims to make team-building, player discovery and community participation simple and accessible.</p></article>
+        </div>
+        <div class="promise-card"><h3>Our Development Promise</h3><p>We are building NKB carefully, prioritising account security, fair community access and reliable features before opening competitive systems.</p></div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">NKB Community</div><h2>Grow. Connect. Compete.</h2><p>The platform is planned around the tools players need to build a stronger esports community.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon">◎</div><h3>Player Profiles</h3><p>Build a player identity with a unique username, game role and public profile.</p></article>
+          <article class="feature-card"><div class="feature-icon">♧</div><h3>Teams & Squads</h3><p>Create a team, find teammates and build a squad that plays together.</p></article>
+          <article class="feature-card"><div class="feature-icon">⚡</div><h3>Player Trials</h3><p>Discover opportunities to prove your skills and connect with teams.</p></article>
+          <article class="feature-card"><div class="feature-icon">🏆</div><h3>Free Tournaments</h3><p>Planned solo, duo and squad events with a focus on fair competition.</p></article>
+          <article class="feature-card"><div class="feature-icon">🛡</div><h3>Safe Accounts</h3><p>Secure sign-in and carefully managed access are priorities before launch.</p></article>
+          <article class="feature-card"><div class="feature-icon">📱</div><h3>Mobile First</h3><p>Designed to work smoothly on phones, with an Android app planned for the future.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="roles">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">Find Your Playstyle</div><h2>Choose Your Role</h2><p>Every player brings something different to the team.</p></div>
+        <div class="roles">
+          <div class="role-card"><strong>RUSHER</strong><span>Lead the push</span></div><div class="role-card"><strong>SNIPER</strong><span>Long-range support</span></div><div class="role-card"><strong>SUPPORT</strong><span>Back up the team</span></div><div class="role-card"><strong>IGL</strong><span>Lead the strategy</span></div><div class="role-card"><strong>FLEXIBLE</strong><span>Adapt to the match</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="join-section" id="join">
+      <div class="container register-wrap">
+        <div class="section-head"><div class="section-kicker">Be Part of NKB</div><h2>Player Registration</h2><p>Our player account system is under development. Registration will open after secure Firebase integration and testing.</p></div>
+        <div class="register-panel">
+          <div class="notice"><strong>Player Registration Coming Soon!</strong> We are preparing a secure registration system for NKB players. Stay tuned for the official launch.</div>
+          <form id="previewForm">
+            <div class="form-grid">
+              <div class="field"><label for="fullName">Full Name</label><input id="fullName" type="text" placeholder="Enter your name" autocomplete="off" /></div>
+              <div class="field"><label for="username">Username</label><input id="username" type="text" placeholder="Choose a username" autocomplete="off" /></div>
+              <div class="field"><label for="game">Game</label><select id="game"><option value="">Select your game</option><option>Free Fire</option><option>BGMI</option><option>Other</option></select></div>
+              <div class="field"><label for="role">Player Role</label><select id="role"><option value="">Choose your role</option><option>Rusher</option><option>Sniper</option><option>Support</option><option>IGL</option><option>Flexible</option></select></div>
+              <div class="field full"><label for="aboutPlayer">About Your Gameplay (optional)</label><input id="aboutPlayer" type="text" placeholder="Tell us a little about your playstyle" autocomplete="off" /></div>
+            </div>
+            <div class="form-foot"><button class="btn btn-primary" type="submit">Preview Form</button><small>Demo interface only · No data is submitted</small></div>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">NKB ESPORTS — NOVA KINGS BIHAR</div><div class="footer-tag">REPRESENTING BIHAR. COMPETING NATIONWIDE.</div></div><div>© <span id="year"></span> NKB Esports. Built for the community.</div></div></footer>
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>{const opened=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(opened));menuBtn.textContent=opened?'✕':'☰';});
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    document.getElementById('previewForm').addEventListener('submit',event=>{event.preventDefault();document.getElementById('formStatus').textContent='This is a design preview. Account registration is not active yet.';});
+  </script>
+</body>
+</html>
