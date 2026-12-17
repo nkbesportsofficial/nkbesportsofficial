@@ -16,6 +16,8 @@
     @media(max-width:900px){.nav-links{gap:16px}.hero-grid{gap:25px}.hero-art{min-height:340px}.feature-grid{grid-template-columns:repeat(2,1fr)}.roles{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:700px){.container{width:calc(100% - 40px)}.nav{min-height:82px}.brand-mark{width:58px;height:58px;border-radius:15px;font-size:20px}.brand-name{font-size:18px}.brand-sub{font-size:10px;letter-spacing:3.3px}.nav-links{display:none;position:absolute;left:0;right:0;top:82px;background:#0d0f12;border-bottom:1px solid var(--line);padding:18px 22px 24px;flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a{padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.06)}.menu-btn{display:block}.nav-actions .btn{padding:12px 15px;font-size:14px}.hero{padding:55px 0 76px}.hero-grid{grid-template-columns:1fr;gap:28px}.hero-art{grid-row:1;min-height:270px}.hero-logo{width:255px}.hero-logo strong{font-size:82px}.hero-logo span{font-size:14px}.hero-copy{font-size:17px}.hero h1{font-size:clamp(42px,12vw,64px);letter-spacing:-1.8px}.hero-actions .btn{flex:1;padding:14px 12px}.hero-watermark{right:-10px;bottom:-45px}section{padding:68px 0}.about-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.feature-card{min-height:0}.roles{grid-template-columns:repeat(2,1fr)}.section-head{margin-bottom:32px}.section-head p{font-size:15px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.register-panel{border-radius:19px}.footer-inner{justify-content:center;text-align:center}}
     @media(max-width:380px){.container{width:calc(100% - 30px)}.brand{gap:9px}.brand-mark{width:50px;height:50px}.brand-name{font-size:15px}.brand-sub{font-size:9px;letter-spacing:2.5px}.nav-actions{gap:7px}.nav-actions .btn{padding:10px 11px;font-size:12px}.menu-btn{width:46px;height:46px}}
+
+    .auth-tabs{display:flex;gap:10px;margin-bottom:20px}.auth-tab{flex:1;padding:13px;border:1px solid var(--line);border-radius:12px;background:#0b0d10;color:#ddd;font-weight:800;cursor:pointer}.auth-tab.active{background:var(--red);border-color:var(--red);color:#fff}.phone-box{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}.phone-box h3{margin:0 0 6px;color:var(--gold2)}.phone-box p{color:var(--muted);font-size:13px;margin:0 0 12px}form[hidden]{display:none!important}
   </style>
 </head>
 <body>
@@ -26,9 +28,9 @@
         <div><div class="brand-name">NKB ESPORTS</div><div class="brand-sub">NOVA KINGS BIHAR</div></div>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#home">Home</a><a href="#about">About NKB</a><a href="#features">Community</a><a href="#roles">Player Roles</a><a href="#join">Registration</a>
+        <a href="#home">Home</a><a href="#about">About NKB</a><a href="#features">Community</a><a href="#roles">Player Roles</a><a href="#join">Login / Register</a>
       </nav>
-      <div class="nav-actions"><button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button><a class="btn btn-outline" href="#join">Join NKB</a></div>
+      <div class="nav-actions"><button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button><a class="btn btn-outline" id="headerLogin" href="#join">Login</a></div>
     </div>
   </header>
 
@@ -84,20 +86,31 @@
 
     <section class="join-section" id="join">
       <div class="container register-wrap">
-        <div class="section-head"><div class="section-kicker">Be Part of NKB</div><h2>Player Registration</h2><p>Our player account system is under development. Registration will open after secure Firebase integration and testing.</p></div>
+        <div class="section-head"><div class="section-kicker">NKB PLAYER ACCOUNT</div><h2>Login or Create Account</h2><p>Already part of Nova Kings Bihar? Login. New player? Create your NKB account.</p></div>
         <div class="register-panel">
-          <div class="notice"><strong>Player Registration Coming Soon!</strong> We are preparing a secure registration system for NKB players. Stay tuned for the official launch.</div>
-          <form id="previewForm">
+          <div class="auth-tabs"><button class="auth-tab active" type="button" data-tab="register">Create Account</button><button class="auth-tab" type="button" data-tab="login">Player Login</button></div>
+          <div class="notice"><strong>REGISTRATION OPEN</strong><br>Join Nova Kings Bihar. Use your real Gmail address to receive the verification link.</div>
+          <form id="registerForm">
             <div class="form-grid">
-              <div class="field"><label for="fullName">Full Name</label><input id="fullName" type="text" placeholder="Enter your name" autocomplete="off" /></div>
-              <div class="field"><label for="username">Username</label><input id="username" type="text" placeholder="Choose a username" autocomplete="off" /></div>
-              <div class="field"><label for="game">Game</label><select id="game"><option value="">Select your game</option><option>Free Fire</option><option>BGMI</option><option>Other</option></select></div>
-              <div class="field"><label for="role">Player Role</label><select id="role"><option value="">Choose your role</option><option>Rusher</option><option>Sniper</option><option>Support</option><option>IGL</option><option>Flexible</option></select></div>
-              <div class="field full"><label for="aboutPlayer">About Your Gameplay (optional)</label><input id="aboutPlayer" type="text" placeholder="Tell us a little about your playstyle" autocomplete="off" /></div>
+              <div class="field"><label for="fullName">Full Name</label><input id="fullName" type="text" placeholder="Enter your name" required autocomplete="name"></div>
+              <div class="field"><label for="gamerUsername">Gamer Username</label><input id="gamerUsername" type="text" placeholder="Choose your gamer username" required minlength="3" autocomplete="username"></div>
+              <div class="field"><label for="regEmail">Gmail / Email</label><input id="regEmail" type="email" placeholder="you@gmail.com" required autocomplete="email"></div>
+              <div class="field"><label for="regPhone">Mobile Number</label><input id="regPhone" type="tel" placeholder="+91XXXXXXXXXX" required autocomplete="tel"></div>
+              <div class="field"><label for="regPassword">Password</label><input id="regPassword" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password"></div>
+              <div class="field"><label for="gender">Gender</label><select id="gender" required><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
+              <div class="field"><label for="role">Player Role</label><select id="role" required><option value="">Choose your role</option><option>Rusher</option><option>Sniper</option><option>Support</option><option>IGL</option><option>Flexible</option></select></div>
             </div>
-            <div class="form-foot"><button class="btn btn-primary" type="submit">Preview Form</button><small>Demo interface only · No data is submitted</small></div>
-            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            <div class="form-foot"><button class="btn btn-primary" type="submit">Create NKB Account</button><small>Email verification link will be sent after signup.</small></div>
           </form>
+          <form id="loginForm" hidden>
+            <div class="form-grid">
+              <div class="field full"><label for="loginEmail">Gmail / Email</label><input id="loginEmail" type="email" placeholder="Registered email" required autocomplete="email"></div>
+              <div class="field full"><label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Your password" required autocomplete="current-password"></div>
+            </div>
+            <div class="form-foot"><button class="btn btn-primary" type="submit">Login</button><button class="btn btn-outline" id="resetPassword" type="button">Forgot Password?</button></div>
+          </form>
+          <div id="authStatus" class="form-status" role="status" aria-live="polite">Connect your Firebase web configuration in the code before using account features.</div>
+          <div class="phone-box"><h3>Mobile OTP Verification</h3><p>Phone OTP requires Firebase Phone Authentication, an authorized domain and reCAPTCHA. SMS may incur charges.</p><div id="recaptcha-container"></div><div class="form-foot"><button class="btn btn-outline" id="sendOtp" type="button">Send Mobile OTP</button></div><div class="form-grid" style="margin-top:14px"><div class="field"><label for="otpCode">OTP Code</label><input id="otpCode" inputmode="numeric" placeholder="Enter received OTP"></div><div class="field" style="align-self:end"><button class="btn btn-primary" id="verifyOtp" type="button">Verify OTP</button></div></div></div>
         </div>
       </div>
     </section>
@@ -105,12 +118,58 @@
 
   <footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">NKB ESPORTS — NOVA KINGS BIHAR</div><div class="footer-tag">REPRESENTING BIHAR. COMPETING NATIONWIDE.</div></div><div>© <span id="year"></span> NKB Esports. Built for the community.</div></div></footer>
   <script>
-    const menuBtn=document.getElementById('menuBtn');
-    const navLinks=document.getElementById('navLinks');
-    menuBtn.addEventListener('click',()=>{const opened=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(opened));menuBtn.textContent=opened?'✕':'☰';});
-    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
-    document.getElementById('year').textContent=new Date().getFullYear();
-    document.getElementById('previewForm').addEventListener('submit',event=>{event.preventDefault();document.getElementById('formStatus').textContent='This is a design preview. Account registration is not active yet.';});
+    // Keep the Register/Login interface working independently of Firebase loading.
+    (function(){
+      const tabs=document.querySelectorAll('.auth-tab');
+      const registerForm=document.getElementById('registerForm');
+      const loginForm=document.getElementById('loginForm');
+      const status=document.getElementById('authStatus');
+      function showTab(name){
+        tabs.forEach(tab=>{const active=tab.dataset.tab===name;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));});
+        registerForm.hidden=name!=='register';
+        loginForm.hidden=name!=='login';
+        if(status) status.textContent=name==='login'?'Login with your registered email and password.':'Create your NKB player account.';
+        if(name==='login') document.getElementById('loginEmail').focus({preventScroll:true});
+      }
+      tabs.forEach(tab=>tab.addEventListener('click',()=>showTab(tab.dataset.tab)));
+      const headerLogin=document.getElementById('headerLogin');
+      if(headerLogin) headerLogin.addEventListener('click',()=>showTab('login'));
+      document.querySelectorAll('a[href="#join"]').forEach(link=>{
+        if(link.id!=='headerLogin') link.addEventListener('click',()=>showTab('register'));
+      });
+    })();
+  </script>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, RecaptchaVerifier, signInWithPhoneNumber } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+    import { getFirestore, doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+
+    // Replace these placeholder values with the exact Firebase Web App config from Firebase Console.
+    const firebaseConfig = {
+      apiKey: 'PASTE_YOUR_API_KEY',
+      authDomain: 'nkb-esports.firebaseapp.com',
+      projectId: 'nkb-esports',
+      storageBucket: 'PASTE_YOUR_STORAGE_BUCKET',
+      messagingSenderId: 'PASTE_YOUR_MESSAGING_SENDER_ID',
+      appId: 'PASTE_YOUR_APP_ID'
+    };
+    const configured = firebaseConfig.apiKey !== 'PASTE_YOUR_API_KEY' && firebaseConfig.appId !== 'PASTE_YOUR_APP_ID';
+    let auth, db, confirmationResult, recaptcha;
+    if (configured) { const app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app); }
+    const status=document.getElementById('authStatus');
+    const say=(message)=>status.textContent=message;
+    document.getElementById('registerForm').addEventListener('submit',async e=>{
+      e.preventDefault(); if(!configured){say('Firebase config is not added yet. Paste your Firebase Web App config in this file first.');return;}
+      const email=document.getElementById('regEmail').value.trim(); const password=document.getElementById('regPassword').value;
+      try { const credential=await createUserWithEmailAndPassword(auth,email,password); await sendEmailVerification(credential.user); await setDoc(doc(db,'players',credential.user.uid),{fullName:document.getElementById('fullName').value.trim(),gamerUsername:document.getElementById('gamerUsername').value.trim().toLowerCase(),gender:document.getElementById('gender').value,email,phone:document.getElementById('regPhone').value.trim(),role:document.getElementById('role').value,emailVerified:false,createdAt:serverTimestamp()}); say('Account created. Please open your Gmail and click the Firebase verification link before logging in.'); }
+      catch(err){say(err.code==='auth/email-already-in-use'?'This email already has an account. Please use Player Login.':err.message);}
+    });
+    document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!configured){say('Firebase config is not added yet.');return;}try{const c=await signInWithEmailAndPassword(auth,document.getElementById('loginEmail').value.trim(),document.getElementById('loginPassword').value);if(!c.user.emailVerified){await auth.signOut();say('Please verify your Gmail first. Check your inbox or spam folder.');return;}say('Login successful. Welcome to NKB Esports!');}catch(err){say(err.message);}});
+    document.getElementById('resetPassword').addEventListener('click',async()=>{if(!configured){say('Firebase config is not added yet.');return;}const email=document.getElementById('loginEmail').value.trim();if(!email){say('Enter your registered email first.');return;}try{await sendPasswordResetEmail(auth,email);say('Password reset link sent to your email.');}catch(err){say(err.message);}});
+    document.getElementById('sendOtp').addEventListener('click',async()=>{if(!configured){say('Firebase config is not added yet.');return;}try{if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,'recaptcha-container',{});const phone=document.getElementById('regPhone').value.trim();confirmationResult=await signInWithPhoneNumber(auth,phone,recaptcha);say('OTP sent. SMS charges may apply.');}catch(err){say(err.message);}});
+    document.getElementById('verifyOtp').addEventListener('click',async()=>{if(!confirmationResult){say('Please request an OTP first.');return;}try{await confirmationResult.confirm(document.getElementById('otpCode').value.trim());say('Mobile number verified successfully.');}catch(err){say('OTP verification failed: '+err.message);}});
+    const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');menuBtn.addEventListener('click',()=>{const opened=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(opened));menuBtn.textContent=opened?'✕':'☰';});navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));document.getElementById('year').textContent=new Date().getFullYear();
+    if(!configured)say('Setup required: add your Firebase Web App config to enable registration, login, Gmail verification and phone OTP.');
   </script>
 </body>
 </html>
