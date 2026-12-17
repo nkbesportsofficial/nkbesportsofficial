@@ -1,108 +1,274 @@
-<section class="section" id="register" style="background:#0e0e0e">
-<div class="wrap">
-<div class="section-head"><div class="eyebrow">Be Part of NKB</div><h2>Player Account</h2><p>Create your account or login to continue.</p></div>
-<div class="form-area">
-<div class="actions" style="margin-bottom:16px">
-<button class="btn" id="showRegister" type="button">Register</button>
-<button class="btn btn-outline" id="showLogin" type="button">Login</button>
-</div>
-<form id="registerForm">
-<div class="form-row">
-<label>Full Name<input id="regName" required placeholder="Enter your name"></label>
-<label>Username<input id="regUsername" required placeholder="e.g. ujjwal_47" pattern="[a-z0-9_]{3,20}" title="3-20 lowercase letters, numbers, and underscores"></label>
-</div>
-<div class="form-row">
-<label>Email<input id="regEmail" type="email" required placeholder="you@example.com"></label>
-<label>Password<input id="regPassword" type="password" required minlength="6" placeholder="Minimum 6 characters"></label>
-</div>
-<div class="form-row">
-<label>Game Name / IGN<input id="regIgn" required placeholder="Your in-game name"></label>
-<label>Preferred Role<select id="regRole" required><option value="">Select a role</option><option>Rusher</option><option>Sniper</option><option>Support</option><option>IGL</option><option>Flexible</option></select></label>
-</div>
-<button class="btn" type="submit">Create Account</button>
-</form>
-<form id="loginForm" style="display:none">
-<label>Email<input id="loginEmail" type="email" required placeholder="you@example.com"></label>
-<label>Password<input id="loginPassword" type="password" required placeholder="Enter your password"></label>
-<button class="btn" type="submit">Login</button>
-</form>
-<div id="profileBox" style="display:none;margin-top:18px" class="card">
-<h3 id="profileTitle">Welcome</h3>
-<p id="profileText"></p>
-<button class="btn btn-outline" id="logoutBtn" type="button" style="margin-top:14px">Logout</button>
-</div>
-<div class="status" id="formStatus" aria-live="polite" style="margin-top:14px"></div>
-</div>
-</div>
-</section>
-</main>
-<footer class="footer">
-<div class="wrap footer-inner"><span><strong style="color:white">NKB ESPORTS</strong> · Nova Kings Bihar</span><span>© 2026 NKB Esports. Built for the community.</span></div>
-</footer>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-const firebaseConfig = {
-apiKey: "AIzaSyAb7cjPFZAZaglEBGLYHH5GTmZ2nC-CLng",
-authDomain: "nkb-esports.firebaseapp.com",
-projectId: "nkb-esports",
-storageBucket: "nkb-esports.firebasestorage.app",
-messagingSenderId: "495552247755",
-appId: "1:495552247755:web:ffc323dd3ef09924cfa84e",
-measurementId: "G-0JC66DXTQY"
-};
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const $ = id => document.getElementById(id);
-const status = msg => $("formStatus").textContent = msg;
-$("menuBtn").onclick = () => $("navLinks").classList.toggle("open");
-$("showRegister").onclick = () => { $("registerForm").style.display="grid"; $("loginForm").style.display="none"; };
-$("showLogin").onclick = () => { $("registerForm").style.display="none"; $("loginForm").style.display="grid"; };
-$("registerForm").onsubmit = async e => {
-e.preventDefault(); status("Creating your account...");
-const name=$("regName").value.trim();
-const username=$("regUsername").value.trim().toLowerCase();
-const email=$("regEmail").value.trim();
-const password=$("regPassword").value;
-const ign=$("regIgn").value.trim();
-const role=$("regRole").value;
-try {
-const usernameRef=doc(db,"usernames",username);
-if ((await getDoc(usernameRef)).exists()) throw new Error("This username is already taken.");
-const cred=await createUserWithEmailAndPassword(auth,email,password);
-const uid=cred.user.uid;
-await runTransaction(db, async tx => {
-if ((await tx.get(usernameRef)).exists()) throw new Error("This username is already taken.");
-tx.set(usernameRef,{uid,createdAt:serverTimestamp()});
-tx.set(doc(db,"publicProfiles",uid),{name,username,ign,role,createdAt:serverTimestamp()});
-tx.set(doc(db,"users",uid),{name,username,email,ign,role,createdAt:serverTimestamp()});
-});
-status("Account created successfully. Welcome to NKB!");
-} catch(err){ status(err.message); }
-};
-$("loginForm").onsubmit = async e => {
-e.preventDefault(); status("Logging in...");
-try {
-await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);
-status("Logged in successfully.");
-} catch(err){ status("Incorrect email or password."); }
-};
-$("logoutBtn").onclick = () => signOut(auth);
-onAuthStateChanged(auth, async user => {
-if(!user){ $("profileBox").style.display="none"; return; }
-const snap=await getDoc(doc(db,"publicProfiles",user.uid));
-$("profileBox").style.display="block";
-if(snap.exists()){
-const p=snap.data();
-$("profileTitle").textContent="Welcome, "+p.name;
-$("profileText").textContent="@"+p.username+" • "+p.ign+" • "+p.role;
-} else {
-$("profileTitle").textContent="Welcome, Owner";
-$("profileText").textContent=user.email;
-}
-});
-</script>
-</body>
-</html>
+🔥 NKB ESPORTS – COMPLETE DEVELOPMENT PROGRESS REPORT
+
+NOVA KINGS BIHAR
+
+Representing Bihar. Competing Nationwide.
+
+Updated: 17 December 2026
+Project Status: In Progress
+Starting Budget: ₹0
+
+---
+
+1. PROJECT GOAL
+
+Bihar ke gamers ke liye ek professional esports platform banana.
+
+Main features:
+
+- Player Registration and Login
+- Public Player Profiles
+- Unique Username System
+- Team Creation and Joining
+- Player Trials
+- Free Solo, Duo and Squad Tournaments
+- Owner and Co-admin Dashboard
+- Future Android Application
+
+2. TECHNICAL SETUP
+
+Details| Setup
+Project Name| NKB Esports
+Full Name| Nova Kings Bihar
+Theme| Black + Red + White
+Starting Budget| ₹0
+Development Device| Mobile
+Code Editor| Acode
+Hosting| GitHub Pages
+Backend| Firebase
+Database| Cloud Firestore
+Authentication| Firebase Authentication
+
+3. GITHUB WEBSITE
+
+GitHub Username: nkbesportsofficial
+Repository: nkbesportsofficial
+Branch: main
+Main File: index.html
+
+Live Website:
+https://nkbesportsofficial.github.io/nkbesportsofficial/
+
+Completed:
+
+- GitHub account and repository created.
+- Main branch configured.
+- index.html uploaded.
+- Website code updated.
+- GitHub Pages enabled.
+- Main branch and root folder selected.
+- HTTPS enabled.
+
+4. WEBSITE DEVELOPMENT
+
+Existing website includes:
+
+- Home Section
+- About NKB Section
+- Community Features
+- Player Roles
+- Registration Preview
+- Mobile Navigation
+- Black + Red + White Design
+- Responsive Layout
+
+Player Roles:
+
+- Rusher
+- Sniper
+- Support
+- IGL
+- Flexible
+
+Registration form currently remains a preview, not a working account system.
+
+5. FIREBASE PROJECT
+
+Firebase Project Name: NKB-Esports
+Project ID: nkb-esports
+Project Number: 495552247755
+
+Completed:
+
+- Firebase project created.
+- Firebase Web App registered.
+- Web App nickname: NKB Esports Website.
+- Email/Password Authentication enabled.
+- Cloud Firestore database created.
+- Default database (default) visible.
+- Production Mode selected.
+- Scheduled backups skipped.
+
+Firebase Web Configuration received:
+
+- apiKey
+- authDomain
+- projectId
+- storageBucket
+- messagingSenderId
+- appId
+- measurementId
+
+Configuration project ID: nkb-esports.
+
+Note: Public web configuration has been added to the website code. Private service-account credentials have not been shared.
+
+6. FIREBASE SDK CONNECTION
+
+Firebase configuration was added to the updated website file.
+
+Services included:
+
+- Firebase App SDK
+- Firebase Authentication SDK
+- Cloud Firestore SDK
+
+SDK version used: Firebase JS SDK 11.10.0 (CDN).
+
+Firebase initialization:
+
+- initializeApp()
+- getAuth()
+- getFirestore()
+
+Firebase instances are made available through window.nkbFirebase for future development.
+
+Updated file:
+nkb-esports-index-firebase.html
+
+The updated file was provided and subsequently uploaded by the user.
+
+Important: Code integration has been prepared, but successful live runtime connection has not yet been verified.
+
+7. FIRESTORE SECURITY
+
+Current Rules:
+
+allow read, write: if false;
+
+Meaning:
+
+- Public database access blocked.
+- Website database writes blocked.
+- Website database reads blocked.
+
+Security Rules still need to be configured before registration and database operations.
+
+No insecure public read/write permissions should be enabled.
+
+8. ADMIN SYSTEM
+
+Role| Permission
+Owner – Ujjwal Kant| Full Control
+Co-admin – Friend| Limited Control
+
+Owner:
+
+- Website management
+- Player management
+- Team management
+- Tournament management
+- Admin management
+- Database management
+
+Co-admin:
+
+- Limited dashboard access
+- Restricted permissions
+- Private player registration information inaccessible by default
+
+9. DEVELOPMENT CHECKLIST
+
+Phase 1 – Firebase Connection
+
+- [x] Firebase project created.
+- [x] Firebase Web App registered.
+- [x] Firebase configuration received.
+- [x] Updated website code prepared.
+- [x] Updated file uploaded by user.
+- [ ] Live Firebase SDK initialization verified.
+- [ ] Firestore Security Rules configured.
+- [ ] Authentication connection tested.
+
+Phase 2 – Player System
+
+- [ ] Player Registration
+- [ ] Username + Password Login
+- [ ] Email Verification
+- [ ] Phone OTP Verification
+- [ ] Unique Username System
+- [ ] 30-day Username Change Rule
+- [ ] Player Public Profile
+- [ ] Player Roles
+
+Phase 3 – Admin Panel
+
+- [ ] Owner Dashboard – Ujjwal Kant
+- [ ] Co-admin Dashboard
+- [ ] Admin Permissions
+- [ ] Player Management
+
+Phase 4 – Esports System
+
+- [ ] Team Creation and Joining
+- [ ] Player Trials
+- [ ] Free Solo Tournament
+- [ ] Free Duo Tournament
+- [ ] Free Squad Tournament
+
+Phase 5 – Launch
+
+- [ ] Website Testing
+- [ ] PWA Setup
+- [ ] Android App Setup
+
+10. BUDGET RULES
+
+- Starting budget ₹0.
+- No paid tournaments.
+- No entry fees.
+- No cash prizes.
+- Firebase Blaze billing should not be activated unnecessarily.
+- Check SMS charges before enabling Phone OTP.
+- Prefer free services wherever practical.
+
+11. CURRENT DEVELOPMENT POSITION
+
+Current Phase: Phase 1 – Firebase Connection
+
+Last completed action:
+Firebase SDK initialization code was added to the updated index.html and uploaded by the user.
+
+Current screen:
+Firebase Console – NKB-Esports project.
+
+Next immediate task:
+
+1. Open Firebase Console navigation menu.
+2. Find Build.
+3. Open Firestore Database.
+4. Select Rules.
+5. Review current security rules.
+6. Configure secure rules.
+7. Test Firebase connection.
+
+Do not enable public database access.
+
+---
+
+12. FINAL PROJECT TARGET
+
+Build a professional esports platform for Bihar gamers.
+
+NKB Esports will gradually introduce:
+
+- Secure player accounts.
+- Competitive player profiles.
+- Teams and trials.
+- Free tournaments.
+- Admin management.
+- Android application.
+
+NKB ESPORTS – NOVA KINGS BIHAR
+
+REPRESENTING BIHAR. COMPETING NATIONWIDE. 🔥
