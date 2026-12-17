@@ -94,6 +94,7 @@
             <div class="form-grid">
               <div class="field"><label for="fullName">Full Name</label><input id="fullName" type="text" placeholder="Enter your name" required autocomplete="name"></div>
               <div class="field"><label for="gamerUsername">Gamer Username</label><input id="gamerUsername" type="text" placeholder="Choose your gamer username" required minlength="3" autocomplete="username"></div>
+              <div class="field"><label for="freeFireUid">Free Fire User ID (UID)</label><input id="freeFireUid" type="text" inputmode="numeric" placeholder="Enter your Free Fire User ID" required pattern="[0-9]{6,20}" title="Enter your numeric Free Fire UID (6–20 digits)"></div>
               <div class="field"><label for="regEmail">Gmail / Email</label><input id="regEmail" type="email" placeholder="you@gmail.com" required autocomplete="email"></div>
               <div class="field"><label for="regPhone">Mobile Number</label><input id="regPhone" type="tel" placeholder="+91XXXXXXXXXX" required autocomplete="tel"></div>
               <div class="field"><label for="regPassword">Password</label><input id="regPassword" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password"></div>
@@ -144,16 +145,17 @@
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, RecaptchaVerifier, signInWithPhoneNumber } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
     import { getFirestore, doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
-    // Replace these placeholder values with the exact Firebase Web App config from Firebase Console.
+    // NKB Esports Firebase Web App configuration
     const firebaseConfig = {
-      apiKey: 'PASTE_YOUR_API_KEY',
+      apiKey: 'AIzaSyAb7cjPFZAZaglEBGLYHH5GTmZ2nC-CLng',
       authDomain: 'nkb-esports.firebaseapp.com',
       projectId: 'nkb-esports',
-      storageBucket: 'PASTE_YOUR_STORAGE_BUCKET',
-      messagingSenderId: 'PASTE_YOUR_MESSAGING_SENDER_ID',
-      appId: 'PASTE_YOUR_APP_ID'
+      storageBucket: 'nkb-esports.firebasestorage.app',
+      messagingSenderId: '495552247755',
+      appId: '1:495552247755:web:ffc323dd3ef09924cfa84e',
+      measurementId: 'G-0JC66DXTQY'
     };
-    const configured = firebaseConfig.apiKey !== 'PASTE_YOUR_API_KEY' && firebaseConfig.appId !== 'PASTE_YOUR_APP_ID';
+    const configured = true;
     let auth, db, confirmationResult, recaptcha;
     if (configured) { const app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app); }
     const status=document.getElementById('authStatus');
@@ -161,7 +163,7 @@
     document.getElementById('registerForm').addEventListener('submit',async e=>{
       e.preventDefault(); if(!configured){say('Firebase config is not added yet. Paste your Firebase Web App config in this file first.');return;}
       const email=document.getElementById('regEmail').value.trim(); const password=document.getElementById('regPassword').value;
-      try { const credential=await createUserWithEmailAndPassword(auth,email,password); await sendEmailVerification(credential.user); await setDoc(doc(db,'players',credential.user.uid),{fullName:document.getElementById('fullName').value.trim(),gamerUsername:document.getElementById('gamerUsername').value.trim().toLowerCase(),gender:document.getElementById('gender').value,email,phone:document.getElementById('regPhone').value.trim(),role:document.getElementById('role').value,emailVerified:false,createdAt:serverTimestamp()}); say('Account created. Please open your Gmail and click the Firebase verification link before logging in.'); }
+      try { const credential=await createUserWithEmailAndPassword(auth,email,password); await sendEmailVerification(credential.user); await setDoc(doc(db,'players',credential.user.uid),{fullName:document.getElementById('fullName').value.trim(),gamerUsername:document.getElementById('gamerUsername').value.trim().toLowerCase(),freeFireUid:document.getElementById('freeFireUid').value.trim(),gender:document.getElementById('gender').value,email,phone:document.getElementById('regPhone').value.trim(),role:document.getElementById('role').value,emailVerified:false,createdAt:serverTimestamp()}); say('Account created. Please open your Gmail and click the Firebase verification link before logging in.'); }
       catch(err){say(err.code==='auth/email-already-in-use'?'This email already has an account. Please use Player Login.':err.message);}
     });
     document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!configured){say('Firebase config is not added yet.');return;}try{const c=await signInWithEmailAndPassword(auth,document.getElementById('loginEmail').value.trim(),document.getElementById('loginPassword').value);if(!c.user.emailVerified){await auth.signOut();say('Please verify your Gmail first. Check your inbox or spam folder.');return;}say('Login successful. Welcome to NKB Esports!');}catch(err){say(err.message);}});
